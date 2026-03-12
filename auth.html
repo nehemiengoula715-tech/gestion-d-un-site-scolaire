@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion - Gestion Scolaire</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="assets/css/forms.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body class="auth-page">
+    <div class="auth-container">
+        <div class="auth-box">
+            <div class="auth-header">
+                <h1>📚 Gestion Scolaire</h1>
+                <p>Plateforme de Gestion Scolaire</p>
+            </div>
+
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required placeholder="votre@email.com">
+                    <span class="error-message" id="emailError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Mot de passe</label>
+                    <input type="password" id="password" name="password" required placeholder="Entrez votre mot de passe">
+                    <span class="error-message" id="passwordError"></span>
+                </div>
+
+                <div class="form-group checkbox">
+                    <input type="checkbox" id="remember" name="remember">
+                    <label for="remember">Se souvenir de moi</label>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full">Connexion</button>
+            </form>
+
+            <div class="auth-links">
+                <p>Pas encore inscrit ? <a href="register.html">S'inscrire</a></p>
+                <p><a href="#">Mot de passe oublié ?</a></p>
+            </div>
+
+            <div class="demo-credentials">
+                <h3>Comptes de Démonstration</h3>
+                <p><strong>Admin:</strong> admin@school.com / password123</p>
+                <p><strong>Enseignant:</strong> teacher@school.com / password123</p>
+                <p><strong>Parent:</strong> parent@school.com / password123</p>
+                <p><strong>Élève:</strong> student@school.com / password123</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/utils.js"></script>
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const remember = document.getElementById('remember').checked;
+            
+            if (!validateEmail(email)) {
+                showError('emailError', 'Email invalide');
+                return;
+            }
+            
+            if (password.length < 6) {
+                showError('passwordError', 'Le mot de passe doit contenir au moins 6 caractères');
+                return;
+            }
+            
+            const users = [
+                { id: 1, email: 'admin@school.com', password: 'password123', role: 'admin', name: 'Administrateur' },
+                { id: 2, email: 'teacher@school.com', password: 'password123', role: 'teacher', name: 'Enseignant' },
+                { id: 3, email: 'parent@school.com', password: 'password123', role: 'parent', name: 'Parent' },
+                { id: 4, email: 'student@school.com', password: 'password123', role: 'student', name: 'Élève' }
+            ];
+            
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (!user) {
+                showError('emailError', 'Email ou mot de passe incorrect');
+                return;
+            }
+            
+            const userData = {
+                id: user.id,
+                email: user.email,
+                role: user.role,
+                name: user.name,
+                loginTime: new Date().toISOString()
+            };
+            
+            localStorage.setItem('currentUser', JSON.stringify(userData));
+            
+            if (remember) {
+                localStorage.setItem('rememberUser', JSON.stringify({email: email}));
+            }
+            
+            window.location.href = 'pages/dashboard.html';
+        });
+
+        function validateEmail(email) {
+            const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return regex.test(email);
+        }
+
+        function showError(elementId, message) {
+            const errorElement = document.getElementById(elementId);
+            errorElement.textContent = message;
+            errorElement.style.display = 'block';
+            setTimeout(() => {
+                errorElement.style.display = 'none';
+            }, 5000);
+        }
+
+        window.addEventListener('load', function() {
+            const remembered = localStorage.getItem('rememberUser');
+            if (remembered) {
+                const data = JSON.parse(remembered);
+                document.getElementById('email').value = data.email;
+                document.getElementById('remember').checked = true;
+            }
+        });
+    </script>
+</body>
+</html>

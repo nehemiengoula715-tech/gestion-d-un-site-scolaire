@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion Scolaire - Accueil</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="assets/css/navbar.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>📚 Gestion Scolaire</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active">Accueil</a></li>
+                <li><a href="pages/dashboard.html">Tableau de Bord</a></li>
+                <li class="dropdown">
+                    <a href="#" class="dropbtn">Gestion ▼</a>
+                    <div class="dropdown-content">
+                        <a href="pages/eleves.html">Élèves</a>
+                        <a href="pages/enseignants.html">Enseignants</a>
+                        <a href="pages/classes.html">Classes</a>
+                        <a href="pages/parents.html">Parents/Tuteurs</a>
+                    </div>
+                </li>
+                <li class="dropdown">
+                    <a href="#" class="dropbtn">Académique ▼</a>
+                    <div class="dropdown-content">
+                        <a href="pages/notes.html">Notes</a>
+                        <a href="pages/absences.html">Absences</a>
+                        <a href="pages/emploi-du-temps.html">Emploi du temps</a>
+                    </div>
+                </li>
+                <li class="dropdown">
+                    <a href="#" class="dropbtn">Autres ▼</a>
+                    <div class="dropdown-content">
+                        <a href="pages/communications.html">Communications</a>
+                        <a href="pages/finances.html">Finances</a>
+                        <a href="pages/parametres.html">Paramètres</a>
+                    </div>
+                </li>
+                <li><a href="auth.html" class="btn-logout">Connexion</a></li>
+            </ul>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Bienvenue dans la Plateforme de Gestion Scolaire</h2>
+            <p>Gérez efficacement votre établissement scolaire en un seul endroit</p>
+            <div class="hero-buttons">
+                <a href="auth.html" class="btn btn-primary">Connexion</a>
+                <a href="#features" class="btn btn-secondary">En savoir plus</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <h2>Nos Fonctionnalités</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">👨‍🎓</div>
+                <h3>Gestion des Élèves</h3>
+                <p>Gérez les profils, inscriptions et dossiers scolaires de tous les élèves</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">👨‍🏫</div>
+                <h3>Gestion des Enseignants</h3>
+                <p>Administrez les profils et les assignations de classe des enseignants</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📚</div>
+                <h3>Gestion des Classes</h3>
+                <p>Organisez les classes, les niveaux et les sections scolaires</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Notes et Résultats</h3>
+                <p>Enregistrez, gérez et suivez les notes des élèves en temps réel</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📅</div>
+                <h3>Emploi du Temps</h3>
+                <p>Créez et gérez les horaires des classes et des enseignants</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">✋</div>
+                <h3>Absences</h3>
+                <p>Suivez et gérez les absences des élèves et des enseignants</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💬</div>
+                <h3>Communications</h3>
+                <p>Facilitez la communication entre parents, enseignants et administration</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>Gestion Financière</h3>
+                <p>Gérez les frais de scolarité, paiements et rapports financiers</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">👨‍👩‍👧</div>
+                <h3>Parents/Tuteurs</h3>
+                <p>Gestion des contacts et communications avec les parents</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2026 Gestion Scolaire. Tous droits réservés.</p>
+            <div class="footer-links">
+                <a href="#">Confidentialité</a>
+                <a href="#">Conditions d'utilisation</a>
+                <a href="#">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/utils.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
